@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>樸藝小倉庫｜預約到店</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="brand">
+    <div class="logo">樸</div>
+    <div><h1>樸藝家居</h1><p>高雄楠梓｜預約到店選物</p></div>
+  </header>
+  <div id="banner" class="banner"></div>
+
+  <section id="s-form" class="screen">
+    <h2>預約到店</h2>
+    <p class="lead">送出後立即確認，並在畫面顯示店址。</p>
+    <div class="rules" style="margin:0 0 20px;border-top:0;padding-top:0">
+      <div>📅 營業日：五、六、日、一</div>
+      <div>🗓 開放 7 天內預約，可當日預約</div>
+      <div>⚠️ 一組低消 $500（VIP 無低消）</div>
+    </div>
+
+    <div class="field"><div class="lbl">日期</div><div class="dates" id="dates"></div></div>
+    <div class="field"><div class="lbl">時段 <span class="opt">已訂走的時段不顯示</span></div><div id="slots"></div><div class="err" id="err-slot">請選擇時段</div></div>
+    <div class="field"><div class="lbl">人數</div>
+      <div class="stepper"><button type="button" id="p-minus" aria-label="減少">−</button><output id="p-val">2 位</output><button type="button" id="p-plus" aria-label="增加">＋</button></div>
+      <p class="hint">人數不限；一組 1~3 人，超出人數會增加低消。原則上不開放 0–12 歲孩童入內</p></div>
+    <div class="field"><label for="phone">電話 <span class="opt">必填</span></label>
+      <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="09xx xxx xxx" maxlength="14">
+      <p class="hint">用來確認預約，請填可聯絡的手機</p>
+      <div class="err" id="err-phone">請輸入正確的手機號碼（09 開頭共 10 碼）</div></div>
+    <div class="field"><label for="name">名字 <span class="opt">選填，預設是您的 LINE 名稱</span></label>
+      <input id="name" type="text" autocomplete="name" placeholder="例如：王小明" maxlength="30">
+      <p class="hint">可改成您想出現在預約上的稱呼；沒填就用 LINE 名稱</p></div>
+    <div class="field"><label for="email">Email <span class="opt">選填</span></label>
+      <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com">
+      <p class="hint">有填 Email，之後網路訂單與到店紀錄比較好對上</p>
+      <div class="err" id="err-email">Email 格式好像不太對</div></div>
+
+    <label class="check"><input type="checkbox" id="agree"><div><b>我已了解，到店低消 500 元</b><small>以一組為單位；累積消費滿 $5,000 的 VIP 無低消</small></div></label>
+    <button class="btn" id="btn-submit" disabled>送出預約</button>
+  </section>
+
+  <section id="s-success" class="screen">
+    <div class="badge"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h2>預約成功</h2>
+    <p class="lead" id="ok-lead">已幫您保留時段，並已在 LINE 對話中傳送預約資訊。</p>
+    <div class="summary" id="ok-summary"></div>
+    <div class="note"><b>店址</b>
+      <div class="addr" id="ok-addr"></div></div>
+    <div class="note"><b>到店提醒</b><br>一組低消 $500（VIP 無低消）。若需取消或改期，請提前 2 小時在 LINE 告訴我們。</div>
+    <button class="btn" id="btn-close">完成</button>
+  </section>
+
+  <section id="s-error" class="screen">
+    <div class="badge warn"><svg viewBox="0 0 24 24"><path d="M12 6v8M12 18v.5"/></svg></div>
+    <h2 id="er-title">暫時無法預約</h2>
+    <p class="lead" id="er-text"></p>
+  </section>
+
+  <section id="s-conflict" class="screen">
+    <div class="badge warn"><svg viewBox="0 0 24 24"><path d="M12 6v8M12 18v.5"/></svg></div>
+    <h2>這支電話已有預約</h2>
+    <p class="lead">為了避免重複，這次沒有自動建立新的預約。店家已收到通知，會盡快在 LINE 與您聯繫確認。</p>
+    <div class="summary" id="cf-summary"></div>
+    <div class="note">如果想改期、加預約，直接在 LINE 回覆我們就可以。</div>
+    <button class="btn" id="btn-close2">好的</button>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+<script src="config.js"></script>
+<script src="runtime-config.js"></script>
+<script src="mock-data.js"></script>
+<script src="api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
