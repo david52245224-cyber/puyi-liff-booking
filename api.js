@@ -21,10 +21,14 @@
       if (!MOCK_ALLOWED) { const e = new Error('not-configured'); e.code = 'not-configured'; throw e; }
       return { profile: M.profile, canSend: true, mock: true };
     }
-    await loadScript('https://static.line-scdn.net/liff/edge/2/sdk.js');
-    await liff.init({ liffId: R.LIFF_ID });
+    const step = async (name, fn) => {
+      try { return await fn(); }
+      catch (e) { const err = new Error('[' + name + '] ' + (e.message || String(e))); err.code = e.code; throw err; }
+    };
+    await step('loadScript', () => loadScript('https://static.line-scdn.net/liff/edge/2/sdk.js'));
+    await step('liff.init', () => liff.init({ liffId: R.LIFF_ID }));
     if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return new Promise(() => {}); }
-    const profile = await liff.getProfile();
+    const profile = await step('liff.getProfile', () => liff.getProfile());
     return { profile, canSend: liff.isApiAvailable('sendMessages') && liff.isInClient(), mock: false };
   }
   async function sendChat(text) {

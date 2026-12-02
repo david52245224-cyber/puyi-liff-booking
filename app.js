@@ -140,7 +140,9 @@
     let info;
     try { info = await A.init(); } catch (e) {
       $('er-title').textContent = e.code === 'not-configured' ? '預約系統尚未啟用' : '暫時無法開啟預約頁';
-      $('er-text').textContent = e.code === 'not-configured' ? '請稍後再試，或直接在 LINE 私訊我們。' : '請關閉後從 LINE 選單重新開啟，或直接在 LINE 私訊我們。';
+      const tip = e.code === 'not-configured' ? '請稍後再試，或直接在 LINE 私訊我們。' : '請關閉後從 LINE 選單重新開啟，或直接在 LINE 私訊我們。';
+      $('er-text').style.whiteSpace = 'pre-wrap';
+      $('er-text').textContent = tip + '\n\n[' + (e.code || 'err') + '] ' + (e.message || String(e));
       show('s-error'); return;
     }
     st.lineName = info.profile.displayName; st.canSend = info.canSend;
