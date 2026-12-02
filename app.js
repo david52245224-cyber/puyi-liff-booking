@@ -108,12 +108,18 @@
       const shownName = res.name || name;
       const msg = `我已預約 ${fmtDate(st.date)}${st.time}，${st.people} 位，電話 ${phone}${em ? '，Email ' + em : ''}`;
       const sent = await A.sendChat(msg);
-      $('ok-lead').textContent = (sent ? '已幫您保留時段，並已在 LINE 對話中傳送預約資訊。' : '已幫您保留時段。（無法自動傳到 LINE 對話，請把預約資訊截圖傳給我們。）') +
-        (res.confirmPushed ? '官方帳號也已傳送完整確認訊息。' : '');
-      const sp = spendFor(st.people);
-      $('ok-summary').innerHTML = summaryHtml([['big', when], ['人數', st.people + ' 位'], ['低消', `${sp.groups} 組 $${money(sp.amount)}`], ['預約人', shownName], ['電話', phoneDisp()]].concat(em ? [['Email', em]] : []));
-      $('ok-spend').textContent = `每 1～3 人為一組，一組低消 $500；本次 ${st.people} 位低消 $${money(sp.amount)}`;
-      $('ok-addr').innerHTML = `${esc(C.address)}<br>${esc(C.transit)}<br>${esc(C.parking)}<br><a href="${C.mapUrl}" target="_blank" rel="noopener">開啟 Google 地圖導航</a>`;
+      const delivered = !!(sent || res.confirmPushed);
+      if (delivered) {
+        $('ok-lead').textContent = '已幫您保留時段，預約資訊與店址已傳送至 LINE 對話中。';
+        $('ok-fallback').hidden = true;
+      } else {
+        $('ok-lead').textContent = '無法自動傳到 LINE 對話，請把下方預約資訊截圖傳給我們。';
+        const sp = spendFor(st.people);
+        $('ok-summary').innerHTML = summaryHtml([['big', when], ['人數', st.people + ' 位'], ['低消', `${sp.groups} 組 $${money(sp.amount)}`], ['預約人', shownName], ['電話', phoneDisp()]].concat(em ? [['Email', em]] : []));
+        $('ok-spend').textContent = `每 1～3 人為一組，一組低消 $500；本次 ${st.people} 位低消 $${money(sp.amount)}`;
+        $('ok-addr').innerHTML = `${esc(C.address)}<br>${esc(C.transit)}<br>${esc(C.parking)}<br><a href="${C.mapUrl}" target="_blank" rel="noopener">開啟 Google 地圖導航</a>`;
+        $('ok-fallback').hidden = false;
+      }
       show('s-success');
     } else if (res.status === 'conflict') {
       const e = res.existing;   // 只有本人建立的預約才會帶細節；否則 null，只顯示電話

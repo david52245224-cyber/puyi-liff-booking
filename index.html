@@ -10,21 +10,26 @@
 <body>
 <div class="app">
   <header class="brand">
-    <img src="./logo.png" alt="樸藝家居 puyi_art" class="logo">
-    <div><h1>樸藝家居</h1><p>高雄楠梓</p></div>
+    <h1><img src="./logo.png" alt="樸藝家居 puyi_art" class="logo"></h1>
+    <p class="tag">高雄楠梓　・　實體選物預約</p>
+    <hr class="hairline">
   </header>
   <div id="banner" class="banner"></div>
 
   <section id="s-form" class="screen">
-    <h2>預約到店</h2>
-    <p class="lead">送出後立即確認，並在畫面顯示店址。</p>
-    <div class="rules intro">
-      <div class="rule"><span class="ico" aria-hidden="true">📅</span><div>營業日：五、六、日、一</div></div>
-      <div class="rule"><span class="ico" aria-hidden="true">🗓</span><div>開放 7 天內預約，可當日預約</div></div>
-      <div class="rule"><span class="ico" aria-hidden="true">⚠️</span><div>每 1～3 位一組，每組消費 $500 起<br><span class="sub">（累積消費滿 $5,000 的 VIP 免低消）</span></div></div>
-      <div class="rule"><span class="ico" aria-hidden="true"></span><div>原則上不開放 0～12 歲孩童入內</div></div>
+    <div class="card">
+      <h2 class="card-title">預約須知</h2>
+      <div class="rules intro">
+        <div class="rule"><span class="k">營業日</span><div class="v">五、六、日、一</div></div>
+        <div class="rule"><span class="k">開放期</span><div class="v">7 天內，可當日預約</div></div>
+        <div class="rule"><span class="k">費用</span><div class="v">每 1～3 位一組，每組消費 $500 起<br><span class="sub">（累積消費滿 $5,000 的 VIP 免低消）</span></div></div>
+        <div class="rule"><span class="k">入店</span><div class="v">原則上不開放 0～12 歲孩童入內</div></div>
+      </div>
     </div>
 
+    <div class="card">
+    <h2 class="card-title">預約資料</h2>
+    <p class="lead">送出後立即確認，並於 LINE 傳送預約資訊與店址。</p>
     <div class="field"><div class="lbl">日期</div><div class="dates" id="dates"></div></div>
     <div class="field"><div class="lbl">時段 <span class="opt">已訂走的時段不顯示</span></div><div id="slots"></div><div class="err" id="err-slot">請選擇時段</div></div>
     <div class="field"><div class="lbl">人數</div>
@@ -43,16 +48,19 @@
 
     <label class="check"><input type="checkbox" id="agree"><div><b id="agree-text">我了解本次低消為 $500</b></div></label>
     <button class="btn" id="btn-submit" disabled>送出預約</button>
+    </div>
   </section>
 
   <section id="s-success" class="screen">
     <div class="badge"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
     <h2>預約成功</h2>
-    <p class="lead" id="ok-lead">已幫您保留時段，並已在 LINE 對話中傳送預約資訊。</p>
-    <div class="summary" id="ok-summary"></div>
-    <div class="note"><b>店址</b>
-      <div class="addr" id="ok-addr"></div></div>
-    <div class="note"><b>到店提醒</b><br><span id="ok-spend">每 1～3 人為一組，一組低消 $500</span>（VIP 無低消）。若需取消或改期，請提前 2 小時在 LINE 告訴我們。</div>
+    <p class="lead" id="ok-lead">已幫您保留時段，預約資訊與店址已傳送至 LINE 對話中。</p>
+    <div id="ok-fallback" hidden>
+      <div class="summary" id="ok-summary"></div>
+      <div class="note"><b>店址</b>
+        <div class="addr" id="ok-addr"></div></div>
+      <div class="note"><b>到店提醒</b><br><span id="ok-spend">每 1～3 人為一組，一組低消 $500</span>（VIP 無低消）。若需取消或改期，請提前 2 小時在 LINE 告訴我們。</div>
+    </div>
     <button class="btn" id="btn-close">完成</button>
   </section>
 
