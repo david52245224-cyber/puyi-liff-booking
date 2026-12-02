@@ -16,7 +16,11 @@ h2{font-size:22px;margin:4px 0 6px;font-weight:600}
 .choice span{font-size:13px;color:var(--soft)}
 .choice:active{background:#EFE9DF}
 .rules{margin-top:24px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--soft)}
-.rules div{padding:2px 0}
+.rules.intro{margin:0 0 20px;border-top:0;padding-top:0}
+.rules .rule{display:flex;align-items:flex-start;gap:6px;padding:2px 0;line-height:1.55}
+.rules .rule .ico{flex:none;width:1.7em;text-align:center}
+.rules .rule > div{flex:1;min-width:0}
+.rules .rule .sub{display:block}
 .who{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:10px 14px;margin-bottom:18px;font-size:14px}
 .who .av{width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:14px;font-weight:600}
 .who small{color:var(--soft);display:block;font-size:12px}
