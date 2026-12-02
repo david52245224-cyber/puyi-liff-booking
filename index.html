@@ -21,18 +21,18 @@
     <div class="rules" style="margin:0 0 20px;border-top:0;padding-top:0">
       <div>📅 營業日：五、六、日、一</div>
       <div>🗓 開放 7 天內預約，可當日預約</div>
-      <div>⚠️ 一組低消 $500（VIP 無低消）</div>
+      <div>⚠️ 每 1～3 人為一組，一組低消 $500（VIP 無低消）</div>
     </div>
 
     <div class="field"><div class="lbl">日期</div><div class="dates" id="dates"></div></div>
     <div class="field"><div class="lbl">時段 <span class="opt">已訂走的時段不顯示</span></div><div id="slots"></div><div class="err" id="err-slot">請選擇時段</div></div>
     <div class="field"><div class="lbl">人數</div>
       <div class="stepper"><button type="button" id="p-minus" aria-label="減少">−</button><output id="p-val">2 位</output><button type="button" id="p-plus" aria-label="增加">＋</button></div>
-      <p class="hint">人數不限；一組 1~3 人，超出人數會增加低消。原則上不開放 0–12 歲孩童入內</p></div>
+      <p class="hint">人數不限；每 1～3 人為一組，一組低消 $500（<span id="p-spend">2 位：1 組，低消 $500</span>）。原則上不開放 0–12 歲孩童入內</p></div>
     <div class="field"><label for="phone">電話 <span class="opt">必填</span></label>
-      <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="09xx xxx xxx" maxlength="14">
-      <p class="hint">用來確認預約，請填可聯絡的手機</p>
-      <div class="err" id="err-phone">請輸入正確的手機號碼（09 開頭共 10 碼）</div></div>
+      <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx" maxlength="20">
+      <p class="hint">用來確認預約，請填可聯絡的手機；海外號碼請加國碼（例如 +852）</p>
+      <div class="err" id="err-phone">請輸入正確的電話（台灣手機 09 開頭 10 碼；海外請加 + 國碼，共 8～15 碼數字）</div></div>
     <div class="field"><label for="name">名字 <span class="opt">選填，預設是您的 LINE 名稱</span></label>
       <input id="name" type="text" autocomplete="name" placeholder="例如：王小明" maxlength="30">
       <p class="hint">可改成您想出現在預約上的稱呼；沒填就用 LINE 名稱</p></div>
@@ -41,7 +41,7 @@
       <p class="hint">有填 Email，之後網路訂單與到店紀錄比較好對上</p>
       <div class="err" id="err-email">Email 格式好像不太對</div></div>
 
-    <label class="check"><input type="checkbox" id="agree"><div><b>我已了解，到店低消 500 元</b><small>以一組為單位；累積消費滿 $5,000 的 VIP 無低消</small></div></label>
+    <label class="check"><input type="checkbox" id="agree"><div><b id="agree-text">我已了解，2 位到店低消 500 元</b><small>每 1～3 人為一組，一組低消 $500；累積消費滿 $5,000 的 VIP 無低消</small></div></label>
     <button class="btn" id="btn-submit" disabled>送出預約</button>
   </section>
 
@@ -52,8 +52,10 @@
     <div class="summary" id="ok-summary"></div>
     <div class="note"><b>店址</b>
       <div class="addr" id="ok-addr"></div></div>
-    <div class="note"><b>到店提醒</b><br>一組低消 $500（VIP 無低消）。若需取消或改期，請提前 2 小時在 LINE 告訴我們。</div>
+    <div class="note"><b>到店提醒</b><br><span id="ok-spend">每 1～3 人為一組，一組低消 $500</span>（VIP 無低消）。若需取消或改期，請提前 2 小時在 LINE 告訴我們。</div>
     <button class="btn" id="btn-close">完成</button>
+    <button class="btn ghost" id="btn-cancel" type="button">需要取消或改期</button>
+    <p class="hint" id="cancel-tip" style="display:none"></p>
   </section>
 
   <section id="s-error" class="screen">

@@ -10,8 +10,8 @@ window.BOOKING_CONFIG = {
   sameDayLeadMinutes: 30,            // 當日預約至少提前 30 分鐘（後端同樣檢查）
   peopleMin: 1,
   peopleMax: 99,                     // 不設上限（老闆決定）；99 只是擋亂填的技術上限，後端同樣檢查
-  peopleFreeUpTo: 3,
-  minSpend: 500,
+  peopleFreeUpTo: 3,                 // 每 1～3 人為一組
+  minSpend: 500,                     // 一組低消；本次低消 = Math.ceil(人數 / 3) × 500（後端 liffMinSpend 同一公式）
   address: '高雄市楠梓區宏毅三路四巷34號（白色鐵皮屋）',
   mapUrl: 'https://reurl.cc/M37Z6v',
   transit: '捷運 R19 楠梓科技園區 4 號出口，步行約 3 分鐘',

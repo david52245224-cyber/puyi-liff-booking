@@ -14,6 +14,12 @@
   const now = () => (USE_MOCK ? new Date(qs.get('now') || M.defaultNow) : new Date());
   const delay = ms => new Promise(r => setTimeout(r, ms));
   const digits = s => String(s || '').replace(/\D/g, '');
+  // 電話：全形轉半形，去掉空白、橫線等，只留數字與開頭的 +；規則：可選 +，數字 8～15 碼
+  const cleanPhone = s => {
+    const t = String(s || '').replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/＋/g, '+').replace(/[^\d+]/g, '');
+    return (t.charAt(0) === '+' ? '+' : '') + t.replace(/\+/g, '');
+  };
+  const phoneValid = s => /^\+?\d{8,15}$/.test(cleanPhone(s));
   const loadScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('load ' + src)); document.head.appendChild(s); });
 
   async function init() {
@@ -75,5 +81,5 @@
     }
     return post('book', p);
   }
-  window.Api = { init, sendChat, closeWindow, getBooked, book, now, ymd, pad, digits, isMock: USE_MOCK };
+  window.Api = { init, sendChat, closeWindow, getBooked, book, now, ymd, pad, digits, cleanPhone, phoneValid, isMock: USE_MOCK };
 })();

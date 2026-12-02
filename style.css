@@ -48,7 +48,7 @@ input:focus{outline:none;border-color:var(--ink)}
 .check input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--ink);flex:none}
 .check b{font-weight:600}.check small{display:block;color:var(--soft);font-size:12.5px;margin-top:2px}
 .btn{display:block;width:100%;height:54px;border-radius:16px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font:inherit;font-size:18px;font-weight:600;letter-spacing:.1em;cursor:pointer;margin-top:18px}
-.btn[disabled]{background:#CFC7BB;border-color:#CFC7BB;color:#F3EFE8;cursor:not-allowed}
+.btn[disabled]{background:#A89F95;border-color:#A89F95;color:#fff;cursor:not-allowed}
 .btn.ghost{background:transparent;color:var(--ink);margin-top:12px}
 .summary{background:var(--card);border:1.5px solid var(--ink);border-radius:18px;padding:18px;margin:16px 0}
 .summary .big{font-size:24px;font-weight:600;margin-bottom:2px}

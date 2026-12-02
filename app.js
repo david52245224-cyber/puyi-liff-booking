@@ -10,6 +10,9 @@
   const fmtDate = ds => { const d = new Date(ds + 'T00:00:00'); return `${d.getMonth() + 1}/${d.getDate()}（${WD[d.getDay()]}）`; };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const displayName = () => $('name').value.trim() || st.lineName || '貴賓';
+  // 低消：每 1～3 人一組，一組 $500（後端 liffMinSpend 同一公式）
+  const spendFor = n => { const groups = Math.ceil(n / C.peopleFreeUpTo); return { groups, amount: groups * C.minSpend }; };
+  const money = n => n.toLocaleString('en-US');
 
   function openDates() {
     const out = [], base = new Date(A.now()); base.setHours(0, 0, 0, 0);
@@ -65,10 +68,13 @@
   }
   function renderPeople() {
     $('p-val').textContent = st.people + ' 位';
+    const sp = spendFor(st.people);
+    $('p-spend').textContent = `${st.people} 位：${sp.groups} 組，低消 $${money(sp.amount)}`;
+    $('agree-text').textContent = `我已了解，${st.people} 位到店低消 ${money(sp.amount)} 元`;
     $('p-minus').disabled = st.people <= C.peopleMin; $('p-plus').disabled = st.people >= C.peopleMax;
   }
 
-  const phoneOk = () => /^09\d{8}$/.test(A.digits($('phone').value));
+  const phoneOk = () => A.phoneValid($('phone').value);
   const emailOk = () => !$('email').value.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value.trim());
   function validate() {
     $('btn-submit').disabled = !(st.date && st.time && phoneOk() && emailOk() && $('agree').checked) || st.busy;
@@ -83,13 +89,13 @@
   function summaryHtml(rows) {
     return rows.map(r => r[0] === 'big' ? `<div class="big">${esc(r[1])}</div>` : `<div class="row"><span>${r[0]}</span><span>${esc(r[1])}</span></div>`).join('');
   }
-  const phoneDisp = () => A.digits($('phone').value).replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3');
+  const phoneDisp = () => A.cleanPhone($('phone').value).replace(/^(09\d{2})(\d{3})(\d{3})$/, '$1 $2 $3');
 
   async function submit() {
     if (st.busy) return;
     st.busy = true; validate(); $('btn-submit').textContent = '確認中…';
     if (!st.reqId) st.reqId = newReqId();   // 同一次送出（網路重試、連按）用同一個編號，後端不會重複建立
-    const phone = A.digits($('phone').value), email = $('email').value.trim(), name = displayName();
+    const phone = A.cleanPhone($('phone').value), email = $('email').value.trim(), name = displayName();
     let res;
     try {
       res = await A.book({ reqId: st.reqId, date: st.date, time: st.time, people: st.people, phone, email, name, lineName: st.lineName, agreeMinSpend: true });
@@ -103,8 +109,14 @@
       const shownName = res.name || name;
       const msg = `我已預約 ${fmtDate(st.date)}${st.time}，${st.people} 位，電話 ${phone}${em ? '，Email ' + em : ''}`;
       const sent = await A.sendChat(msg);
-      $('ok-lead').textContent = sent ? '已幫您保留時段，並已在 LINE 對話中傳送預約資訊。' : '已幫您保留時段。（無法自動傳到 LINE 對話，請把預約資訊截圖傳給我們。）';
-      $('ok-summary').innerHTML = summaryHtml([['big', when], ['人數', st.people + ' 位'], ['預約人', shownName], ['電話', phoneDisp()]].concat(em ? [['Email', em]] : []));
+      $('ok-lead').textContent = (sent ? '已幫您保留時段，並已在 LINE 對話中傳送預約資訊。' : '已幫您保留時段。（無法自動傳到 LINE 對話，請把預約資訊截圖傳給我們。）') +
+        (res.confirmPushed ? '官方帳號也已傳送完整確認訊息。' : '');
+      const sp = spendFor(st.people);
+      $('ok-summary').innerHTML = summaryHtml([['big', when], ['人數', st.people + ' 位'], ['低消', `${sp.groups} 組 $${money(sp.amount)}`], ['預約人', shownName], ['電話', phoneDisp()]].concat(em ? [['Email', em]] : []));
+      $('ok-spend').textContent = `每 1～3 人為一組，一組低消 $500；本次 ${st.people} 位低消 $${money(sp.amount)}`;
+      const d = new Date(st.date + 'T00:00:00');
+      st.last = `${d.getMonth() + 1}/${d.getDate()} (${WD[d.getDay()]}) ${st.time}，${st.people} 位，電話 ${phone}`;
+      $('cancel-tip').style.display = 'none';
       $('ok-addr').innerHTML = `${esc(C.address)}<br>${esc(C.transit)}<br>${esc(C.parking)}<br><a href="${C.mapUrl}" target="_blank" rel="noopener">開啟 Google 地圖導航</a>`;
       show('s-success');
     } else if (res.status === 'conflict') {
@@ -136,6 +148,17 @@
     $('btn-submit').onclick = submit;
     const close = () => { if (A.closeWindow() === false) { resetForm(); show('s-form'); } };
     $('btn-close').onclick = close; $('btn-close2').onclick = close;
+    $('phone').addEventListener('input', () => {        // 自動去掉空白、橫線（保留開頭 + 與數字）
+      const v = $('phone').value, c = A.cleanPhone(v);
+      if (v !== c) $('phone').value = c;
+    });
+    $('btn-cancel').onclick = async () => {
+      const msg = `您好，我需要取消或改期剛才的預約（${st.last}），再請協助處理，謝謝！`;
+      const sent = st.canSend && await A.sendChat(msg);
+      if (sent && A.closeWindow() !== false) return;
+      $('cancel-tip').textContent = sent ? '已在 LINE 對話傳送取消／改期需求，我們會盡快回覆。' : `無法自動傳送，請直接在 LINE 私訊我們：「${msg}」`;
+      $('cancel-tip').style.display = 'block';
+    };
 
     let info;
     try { info = await A.init(); } catch (e) {
