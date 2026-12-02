@@ -4,7 +4,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans 
 .app{max-width:480px;margin:0 auto;padding:20px 20px 40px;min-height:100vh}
 .screen{display:none}.screen.on{display:block}
 header.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
-header.brand .logo{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:20px;font-weight:600}
+header.brand .logo{height:42px;width:auto;display:block;flex:none}
 header.brand h1{font-size:20px;margin:0;font-weight:600;letter-spacing:.06em}
 header.brand p{margin:0;font-size:13px;color:var(--soft)}
 h2{font-size:22px;margin:4px 0 6px;font-weight:600}
