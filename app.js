@@ -69,8 +69,7 @@
   function renderPeople() {
     $('p-val').textContent = st.people + ' 位';
     const sp = spendFor(st.people);
-    $('p-spend').textContent = `${st.people} 位：${sp.groups} 組，低消 $${money(sp.amount)}`;
-    $('agree-text').textContent = `我已了解，${st.people} 位到店低消 ${money(sp.amount)} 元`;
+    $('agree-text').textContent = `我了解本次低消為 $${money(sp.amount)}`;
     $('p-minus').disabled = st.people <= C.peopleMin; $('p-plus').disabled = st.people >= C.peopleMax;
   }
 
@@ -114,9 +113,6 @@
       const sp = spendFor(st.people);
       $('ok-summary').innerHTML = summaryHtml([['big', when], ['人數', st.people + ' 位'], ['低消', `${sp.groups} 組 $${money(sp.amount)}`], ['預約人', shownName], ['電話', phoneDisp()]].concat(em ? [['Email', em]] : []));
       $('ok-spend').textContent = `每 1～3 人為一組，一組低消 $500；本次 ${st.people} 位低消 $${money(sp.amount)}`;
-      const d = new Date(st.date + 'T00:00:00');
-      st.last = `${d.getMonth() + 1}/${d.getDate()} (${WD[d.getDay()]}) ${st.time}，${st.people} 位，電話 ${phone}`;
-      $('cancel-tip').style.display = 'none';
       $('ok-addr').innerHTML = `${esc(C.address)}<br>${esc(C.transit)}<br>${esc(C.parking)}<br><a href="${C.mapUrl}" target="_blank" rel="noopener">開啟 Google 地圖導航</a>`;
       show('s-success');
     } else if (res.status === 'conflict') {
@@ -152,13 +148,6 @@
       const v = $('phone').value, c = A.cleanPhone(v);
       if (v !== c) $('phone').value = c;
     });
-    $('btn-cancel').onclick = async () => {
-      const msg = `您好，我需要取消或改期剛才的預約（${st.last}），再請協助處理，謝謝！`;
-      const sent = st.canSend && await A.sendChat(msg);
-      if (sent && A.closeWindow() !== false) return;
-      $('cancel-tip').textContent = sent ? '已在 LINE 對話傳送取消／改期需求，我們會盡快回覆。' : `無法自動傳送，請直接在 LINE 私訊我們：「${msg}」`;
-      $('cancel-tip').style.display = 'block';
-    };
 
     let info;
     try { info = await A.init(); } catch (e) {
