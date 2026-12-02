@@ -29,7 +29,16 @@
     await step('liff.init', () => liff.init({ liffId: R.LIFF_ID }));
     if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return new Promise(() => {}); }
     const profile = await step('liff.getProfile', () => liff.getProfile());
-    return { profile, canSend: liff.isApiAvailable('sendMessages') && liff.isInClient(), mock: false };
+    // sendMessages 不在 liff.isApiAvailable 支援的名稱裡（傳入會丟 INVALID_ARGUMENT）。
+    // 依官方文件：在 LINE 內開啟，且 context type 為 utou / room / group / square_chat 即可。
+    const canSend = (function () {
+      try {
+        if (!liff.isInClient()) return false;
+        const type = (liff.getContext && liff.getContext() || {}).type;
+        return type === 'utou' || type === 'room' || type === 'group' || type === 'square_chat';
+      } catch (e) { return false; }
+    })();
+    return { profile, canSend, mock: false };
   }
   async function sendChat(text) {
     if (USE_MOCK) { window.__lastChatMessage = text; return true; }
